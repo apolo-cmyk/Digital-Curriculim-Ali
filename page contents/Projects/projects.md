@@ -1,0 +1,3 @@
+All of my personal github projects, the conecta panama app, the changing of the itse website, all the projects from DETA (personalized easy-nano banana interface SaaS IMEJI, SMart Ai-integrated Vet app VETTA, REYDR Early warning system and algorith for Disease and Outbreak Prevention)
+
+my paper and research on smart context aware operating systems for computer interfacing and robot manipulation through hand gestures and eeg brain signals, its multiple papers but they all revolve around InpointOS and InmindOS

@@ -1,66 +1,18 @@
 import { useState, useEffect, useCallback } from 'react'
+import AboutSection from './sections/AboutSection'
+import SkillsSection from './sections/SkillsSection'
+import ProjectsSection from './sections/ProjectsSection'
+import ExperiencesSection from './sections/ExperiencesSection'
+import AchievementsSection from './sections/AchievementsSection'
+import ContactSection from './sections/ContactSection'
 
-const sectionContent = {
-  about: {
-    title: 'About Me',
-    body: (
-      <>
-        <p>Name, age, and where I'm from.</p>
-        <p>Previous studies and current studies.</p>
-        <p>A brief introduction to who I am and what drives me.</p>
-      </>
-    ),
-  },
-  skills: {
-    title: 'Skills',
-    body: (
-      <>
-        <p>Technical skills, tools, and technologies I work with.</p>
-        <p>Programming languages, frameworks, and development workflows.</p>
-      </>
-    ),
-  },
-  projects: {
-    title: 'Projects',
-    body: (
-      <ul style={{ paddingLeft: '1.2rem', lineHeight: '2' }}>
-        <li>Vetapp</li>
-        <li>Conecta Panama</li>
-        <li>GitHub Projects</li>
-        <li>Wrappers</li>
-        <li>Paper on InpointOS</li>
-      </ul>
-    ),
-  },
-  experiences: {
-    title: 'Experiences',
-    body: (
-      <ul style={{ paddingLeft: '1.2rem', lineHeight: '2' }}>
-        <li>Deta</li>
-        <li>MUPA</li>
-        <li>ITSE Deta Club</li>
-      </ul>
-    ),
-  },
-  achievements: {
-    title: 'Achievements',
-    body: (
-      <ul style={{ paddingLeft: '1.2rem', lineHeight: '2' }}>
-        <li>Hackathon</li>
-        <li>Breakthrough Junior Challenge — press coverage</li>
-        <li>Beca Deveaux — currently applying</li>
-      </ul>
-    ),
-  },
-  contact: {
-    title: 'Contact',
-    body: (
-      <>
-        <p>Phone number, email addresses, and GitHub profile.</p>
-        <p>Currently working on: Techprendedores competition — Sickleave model, Vetta, IMEJI.</p>
-      </>
-    ),
-  },
+const sectionComponents = {
+  about:        { title: 'About Me',     Component: AboutSection },
+  skills:       { title: 'Skills',       Component: SkillsSection },
+  projects:     { title: 'Projects',     Component: ProjectsSection },
+  experiences:  { title: 'Experiences',  Component: ExperiencesSection },
+  achievements: { title: 'Achievements', Component: AchievementsSection },
+  contact:      { title: 'Contact',      Component: ContactSection },
 }
 
 const styles = {
@@ -134,7 +86,6 @@ export default function SectionOverlay({ section, onClose }) {
   useEffect(() => {
     if (section) {
       setRendered(true)
-      // Allow a frame for the DOM to paint before triggering the transition
       requestAnimationFrame(() => {
         requestAnimationFrame(() => setVisible(true))
       })
@@ -162,7 +113,8 @@ export default function SectionOverlay({ section, onClose }) {
 
   if (!rendered) return null
 
-  const content = section ? sectionContent[section.key] : null
+  const entry = section ? sectionComponents[section.key] : null
+  const SectionBody = entry?.Component
 
   return (
     <>
@@ -184,13 +136,13 @@ export default function SectionOverlay({ section, onClose }) {
         }}
       >
         <div style={styles.header}>
-          <h2 style={styles.title}>{content?.title ?? section?.label}</h2>
+          <h2 style={styles.title}>{entry?.title ?? section?.label}</h2>
           <button style={styles.closeBtn} onClick={close}>
             Close
           </button>
         </div>
         <div style={styles.body}>
-          {content?.body ?? <p>Content coming soon.</p>}
+          {SectionBody ? <SectionBody /> : <p>Content coming soon.</p>}
         </div>
       </div>
     </>
